@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `b8e50790afa18f28538ac7ff89e2e91722d8eaaa`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `c1db912cfbfb596b61967830005e94cefb785572`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为等值线图 Marching Squares 单元构型编码器，根据 2x2 四角标量值相对阈值的高低生成 4-bit 案例码与交边线段数。
 - [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 16 个，为假的有 16 个。
 - 输入边界为四角标量高于/低于阈值组合与网格尺寸共 32 组等值线构型验证。
-- 契约文件 SHA-256 为 `61f06b906a5c9a0a75ad22ad4065bfc644ca4c02bd3b537a9467b39217e9959e`。
+- 契约文件 SHA-256 为 `90ea07051f79e187fabfde4839b2a3e555be849e74bc136ddf6d8e2f0480df96`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    let code = core::marching_code(v00, v10, v11, v01, level);` 改为 `    let code = 0;` 后，第 17 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    let code = visual_contour_core::marching_code(v00, v10, v11, v01, level);` 改为 `    let code = 0;` 后，第 17 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
