@@ -11,5 +11,10 @@ fn main() {
 
     let empty = visual_contour::trace_levels(10, 0, 0, 0, 0, 10);
     assert(empty.ok && empty.case_code == 0 && empty.segments == 0);
+    assert(visual_contour::contour_diagnostic(0) == "ok");
+    assert(visual_contour::contour_diagnostic(1) == "invalid_contour_grid");
+    assert(visual_contour::contour_diagnostic(99) == "unknown_error");
+    let cov_one = visual_contour::trace_levels(10, 20, 0, 0, 0, 10);
+    assert(cov_one.ok && cov_one.case_code == 1 && cov_one.segments == 1);
     print("E2E OK");
 }
