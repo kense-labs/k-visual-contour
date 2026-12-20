@@ -1,7 +1,7 @@
 namespace visual_contour;
 
 import std;
-import .internal.core;
+import .internal.visual_contour_core;
 
 struct ContourCell {
     ok:        bool = false,
@@ -20,7 +20,7 @@ fn trace_levels(cell_size: i64, v00: i64, v10: i64, v11: i64, v01: i64, level: i
     if cell_size <= 0 {
         return ContourCell { ok: false, rc: 1, .. };
     }
-    let code = core::marching_code(v00, v10, v11, v01, level);
-    let segs = core::segment_count(code);
+    let code = visual_contour_core::marching_code(v00, v10, v11, v01, level);
+    let segs = visual_contour_core::segment_count(code);
     return ContourCell { ok: true, rc: 0, case_code: code, segments: segs };
 }

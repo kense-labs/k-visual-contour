@@ -1,4 +1,4 @@
-namespace core;
+namespace visual_contour_core;
 
 fn marching_code(v00: i64, v10: i64, v11: i64, v01: i64, level: i64) -> i64 {
     var c: i64 = 0;

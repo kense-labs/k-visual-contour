@@ -2,7 +2,7 @@
   "scope": "等值线图 Marching Squares 单元构型编码器，根据 2x2 四角标量值相对阈值的高低生成 4-bit 案例码与交边线段数。",
   "domain": "四角标量高于/低于阈值组合与网格尺寸共 32 组等值线构型验证。",
   "mutant": [
-    "    let code = core::marching_code(v00, v10, v11, v01, level);",
+    "    let code = visual_contour_core::marching_code(v00, v10, v11, v01, level);",
     "    let code = 0;"
   ]
 }
